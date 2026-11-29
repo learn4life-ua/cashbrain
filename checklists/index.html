@@ -327,6 +327,33 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
+<style>
+  /* Keep hero art clear of copy at every breakpoint */
+  .cb-page.cb-checklists .hero__inner,
+  .cb-page.cb-worksheets .hero__inner { padding-right: 360px !important; }
+  @media (max-width: 960px) {
+    .cb-page.cb-checklists .hero__inner,
+    .cb-page.cb-worksheets .hero__inner { padding-right: 270px !important; }
+  }
+  @media (max-width: 720px) {
+    .cb-page.cb-checklists .hero__inner,
+    .cb-page.cb-worksheets .hero__inner { padding: 0 0 220px !important; }
+    .cb-page.cb-checklists .hero__art,
+    .cb-page.cb-worksheets .hero__art {
+      right: 50% !important;
+      bottom: 10px !important;
+      width: min(260px, 78vw) !important;
+      max-width: 260px !important;
+      transform: translateX(50%) !important;
+    }
+  }
+  @media (max-width: 420px) {
+    .cb-page.cb-checklists .hero__inner,
+    .cb-page.cb-worksheets .hero__inner { padding-bottom: 195px !important; }
+    .cb-page.cb-checklists .hero__art,
+    .cb-page.cb-worksheets .hero__art { width: min(230px, 74vw) !important; }
+  }
+</style>
 </head>
 <body class="cb-page cb-checklists cb-shell">
   <!-- cashbrain-navigation:start -->
