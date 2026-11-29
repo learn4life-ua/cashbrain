@@ -61,6 +61,11 @@
   </aside>
 </div></section>
 </main>
-<footer class="footer"><div class="container footer__inner"><div><strong>CASHBRAIN</strong> · Фінансові калькулятори</div><div class="footer__links"><a href="../../">Головний хаб</a><a href="../">Усі калькулятори</a><a href="https://cashbrain.agrokoledg.poltava.ua/" target="_blank" rel="noopener">Сайт проєкту ↗</a></div></div></footer>
+<footer class="footer"><div class="container footer__inner"><div><strong>CASHBRAIN</strong> · Фінансові калькулятори</div><div class="footer__links"><a href="../../">Головний хаб</a><a href="../">Усі калькулятори</a><a href="https://cashbrain.agrokoledg.poltava.ua/" target="_blank" rel="noopener">Сайт проєкту ↗</a></div></div>
+<div class="cashbrain-footer-credit" style="width:min(1120px,calc(100% - 40px));margin:18px auto 0;padding:14px 0 0;border-top:1px solid rgba(99,115,109,.32);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;font-size:12px;line-height:1.55;color:inherit;opacity:.82">
+  <span>Освітній проєкт із фінансової грамотності ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span>
+  <a href="https://agrokoledg.poltava.ua/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700">Сайт коледжу ↗</a>
+</div>
+</footer>
 <script src="../shared.js"></script><script>(function(){"use strict";var items=[["mobile","Мобільний зв’язок"],["video","Відеосервіси"],["music","Музика"],["cloud","Хмарні сервіси"],["games","Ігри та застосунки"],["fitness","Спорт і навчання"],["other","Інші"]];function calc(){var total=0,largest=0,label="-";items.forEach(function(item){var v=CB.n(item[0]);var itemLabel=item[0]==="other"?(CB.v("customName").trim()||"Інший варіант"):item[1];total+=v;if(v>largest){largest=v;label=itemLabel}});var year=total*12;var cut=CB.clamp(CB.n("cut"),0,100);CB.text("month",CB.money(total));CB.text("year",CB.money(year));CB.text("three",CB.money(year*3));CB.text("five",CB.money(year*5));CB.text("saving",CB.money(year*cut/100));CB.text("largest",label+(largest?" · "+CB.money(largest):""));CB.text("resultNote",total?"Скорочення витрат на "+CB.num(cut,0)+"% може залишити у бюджеті "+CB.money(year*cut/100)+" за рік.":"Додайте хоча б одну щомісячну витрату.");}document.getElementById("resetBtn").addEventListener("click",function(){CB.reset("calcForm",calc)});CB.bind(calc);}());</script>
 </body></html>

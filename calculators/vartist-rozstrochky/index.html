@@ -59,6 +59,11 @@
   </aside>
 </div></section>
 </main>
-<footer class="footer"><div class="container footer__inner"><div><strong>CASHBRAIN</strong> · Фінансові калькулятори</div><div class="footer__links"><a href="../../">Головний хаб</a><a href="../">Усі калькулятори</a><a href="https://cashbrain.agrokoledg.poltava.ua/" target="_blank" rel="noopener">Сайт проєкту ↗</a></div></div></footer>
+<footer class="footer"><div class="container footer__inner"><div><strong>CASHBRAIN</strong> · Фінансові калькулятори</div><div class="footer__links"><a href="../../">Головний хаб</a><a href="../">Усі калькулятори</a><a href="https://cashbrain.agrokoledg.poltava.ua/" target="_blank" rel="noopener">Сайт проєкту ↗</a></div></div>
+<div class="cashbrain-footer-credit" style="width:min(1120px,calc(100% - 40px));margin:18px auto 0;padding:14px 0 0;border-top:1px solid rgba(99,115,109,.32);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;font-size:12px;line-height:1.55;color:inherit;opacity:.82">
+  <span>Освітній проєкт із фінансової грамотності ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span>
+  <a href="https://agrokoledg.poltava.ua/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700">Сайт коледжу ↗</a>
+</div>
+</footer>
 <script src="../shared.js"></script><script>(function(){"use strict";function calc(){var price=CB.n("cashPrice"),down=CB.n("down"),monthly=CB.n("monthly"),months=CB.clamp(Math.round(CB.n("months")||1),1,120),once=CB.n("onceFee"),monthlyFee=CB.n("monthlyFee"),insurance=CB.n("insurance");var base=monthly*months;var fees=once+monthlyFee*months+insurance;var total=down+base+fees;var diff=total-price;var pct=price?diff/price*100:0;CB.text("total",CB.money(total));CB.text("basePayments",CB.money(base));CB.text("fees",CB.money(fees));CB.text("overpay",(diff>=0?"+":"")+CB.money(diff));CB.text("overpayPct",(pct>=0?"+":"")+CB.pct(pct));CB.text("monthlyLoad",CB.money(monthly+monthlyFee));var note=document.getElementById("resultNote");note.className="result-note"+(pct>20?" result-note--warning":"");CB.text("resultNote",price?(diff>0?"Розстрочка збільшує вартість покупки на "+CB.money(diff)+".":diff===0?"За введеними даними переплати немає. Перевірте, чи враховані всі комісії.":"Сума платежів нижча за ціну товару. Перевірте введені дані."):"Введіть ціну товару.");}document.getElementById("resetBtn").addEventListener("click",function(){CB.reset("calcForm",calc)});CB.bind(calc);CB.presets();}());</script>
 </body></html>
