@@ -49,6 +49,9 @@
 
     /* HERO */
     .hero{
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
       margin-top:0;
       padding:72px 0 62px;
       background:
@@ -59,8 +62,25 @@
     }
 
     .hero__inner{
+      position:relative;
+      z-index:2;
       width:min(1180px,calc(100% - 32px));
       margin:0 auto;
+      padding-right:clamp(220px,27vw,330px);
+    }
+
+    .hero__character{
+      position:absolute;
+      z-index:1;
+      top:50%;
+      right:max(calc((100vw - 1180px)/2),16px);
+      width:clamp(190px,22vw,265px);
+      max-height:290px;
+      height:auto;
+      object-fit:contain;
+      transform:translateY(-48%);
+      filter:drop-shadow(0 12px 22px rgba(0,0,0,.18));
+      pointer-events:none;
     }
 
     .hero__eyebrow{
@@ -534,7 +554,11 @@
       .wrap{width:min(100% - 20px,1180px)}
       .top__inner{min-height:62px}
       .brand__all{display:none}
-      .hero{padding-top:12px}
+      .hero{padding-top:12px;padding-bottom:0}
+      .hero__inner{padding-right:0;padding-bottom:112px}
+      .hero__character{top:auto;right:10px;bottom:-4px;width:108px;max-height:128px;transform:none}
+      .hero__meta{max-width:calc(100% - 98px);gap:8px}
+      .hero__chip{min-height:32px;padding:5px 10px;font-size:11px}
       .hero h1{font-size:36px}
       .quiz__head,.quiz__body,.result,.sources{padding-left:18px;padding-right:18px}
       .result__top{align-items:flex-start;flex-direction:column}
@@ -628,6 +652,7 @@
           <span class="hero__chip">Без реєстрації</span>
         </div>
       </div>
+      <img class="hero__character" src="../assets/characters/owl.webp?v=20260921-2" alt="Совенятко CASHBRAIN, помічник з академічної доброчесності" width="240" height="300" decoding="async">
     </section>
 
     <div class="wrap">
