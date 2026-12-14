@@ -1,74 +1,70 @@
-"""Regenerate static navigation after adding pages or renaming sections."""
+"""Synchronize only existing CASHBRAIN menu and breadcrumb lists in a site copy."""
+import argparse
 from pathlib import Path
-from html import escape, unescape
 import re
+import runpy
 
-ROOT = Path(__file__).resolve().parents[1]
-SECTIONS = {
-    'simulators': 'Симулятори',
-    'calculators': 'Калькулятори',
-    'tests': 'Тести',
-    'interactive-cases': 'Інтерактивні кейси',
-    'worksheets': 'Робочі аркуші',
-    'financial-investigations': 'Фінансові розслідування',
-}
+# The hyphenated checker is also the single source of routes and exceptions.
+rules = runpy.run_path(str(Path(__file__).with_name("check-navigation.py")))
+ROOT = rules["ROOT"]
+MENU = re.compile(r'<details class="cb-menu">\s*<summary>Усі формати</summary>\s*'
+                  r'<ul>(?P<items>.*?)</ul>\s*</details>', re.S)
+TRAIL = re.compile(r'<nav class="cb-shell-width" aria-label="Хлібні крихти">\s*'
+                   r'<ol>(?P<items>.*?)</ol>\s*</nav>', re.S)
 
-for file in ROOT.rglob('*.html'):
-    rel = file.relative_to(ROOT)
-    if len(rel.parts)>1 and rel.parts[0] not in SECTIONS:
-        continue
-    text = file.read_text(encoding='utf-8')
-    prefix = '../' * (len(rel.parts)-1) or './'
-    section = rel.parts[0] if len(rel.parts)>1 else None
-    home = section is None
-    h1 = re.search(r'<h1\b[^>]*>(.*?)</h1>', text, re.S)
-    title = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', h1[1]))).strip()
-    # Capture section anchors before replacing the old header.
-    old = re.search(r'<header class="(?:site-header|cb-topbar)"[^>]*>.*?</header>', text, re.S)
-    anchors = re.findall(r'<a[^>]*href="(#[^"]+)"[^>]*>(.*?)</a>', old[0], re.S) if old else []
-    anchor_links = ''.join(f'<a href="{href}">{label}</a>' for href,label in anchors)
-    links = ''.join(f'<li><a href="{prefix}{slug}/"'+ (' aria-current="page"' if section==slug and len(rel.parts)==2 else ' aria-current="true"' if section==slug else '')+f'>{label}</a></li>' for slug,label in SECTIONS.items())
-    trail = ''
-    if not home:
-        items = f'<li><a href="{prefix}">Головна</a></li>'
-        if len(rel.parts)>2:
-            items += f'<li><a href="../">{SECTIONS[section]}</a></li><li><span aria-current="page">{escape(title)}</span></li>'
-        else:
-            items += f'<li><span aria-current="page">{SECTIONS[section]}</span></li>'
-        trail = f'<div class="cb-trail"><nav class="cb-shell-width" aria-label="Хлібні крихти"><ol>{items}</ol></nav></div>'
-    header = f'''<!-- cashbrain-navigation:start -->
-<header class="cb-header"><div class="cb-shell-width cb-header-inner">
-  <a class="cb-logo" href="{prefix}" aria-label="CASHBRAIN — головна"><span class="cb-logo-mark" aria-hidden="true" style="position:relative;display:block;flex:0 0 58px;width:58px;height:44px;overflow:hidden"><img src="{prefix}assets/cashbrain-logo.png" alt="" width="126" height="126" style="position:absolute;width:126px;height:126px;max-width:none;left:-34px;top:-34px"></span><strong>CASHBRAIN</strong></a>
-  <nav class="cb-global-nav" aria-label="Головна навігація">
-    <details class="cb-menu"><summary>Усі формати</summary><ul>{links}</ul></details>
-    {anchor_links}<a href="https://cashbrain.agrokoledg.poltava.ua/">Сайт проєкту ↗</a>
-  </nav>
-</div></header>
-{trail}
-<!-- cashbrain-navigation:end -->'''
-    if 'cashbrain-navigation:start' in text:
-        # Preserve anchor shortcuts on regeneration.
-        previous = re.search(r'<!-- cashbrain-navigation:start -->.*?<!-- cashbrain-navigation:end -->', text, re.S)[0]
-        if not anchors:
-            old_anchors = ''.join(re.findall(r'<a href="#[^"]+">.*?</a>', previous))
-            header = header.replace('    <a href="https://cashbrain', '    '+old_anchors+'<a href="https://cashbrain')
-        text = re.sub(r'<!-- cashbrain-navigation:start -->.*?<!-- cashbrain-navigation:end -->', lambda _:header, text, count=1, flags=re.S)
-    elif old:
-        text = text[:old.start()] + header + text[old.end():]
-    else:
-        text = re.sub(r'(<body[^>]*>)', lambda m:m[0]+'\n'+header, text, count=1)
-    text = re.sub(r'<div class="(?:breadcrumb|breadcrumbs)">.*?</div>', '', text, flags=re.S)
-    if 'assets/ui.css' not in text:
-        text = text.replace('</head>', f'<link rel="stylesheet" href="{prefix}assets/ui.css">\n</head>')
-    text = re.sub(r'assets/ui\.css(?:\?[^"\s]*)?', 'assets/ui.css?v=20260911-logo-small', text)
-    if 'rel="icon"' not in text:
-        text = text.replace('</head>', f'<link rel="icon" type="image/png" href="{prefix}assets/cashbrain-logo.png">\n</head>')
-    if 'cb-shell' not in re.search(r'<body[^>]*>', text)[0]:
-        text = text.replace('<body>', '<body class="cb-shell">', 1)
-        text = re.sub(r'<body class="(cb-page[^"]*)">', r'<body class="\1 cb-shell">', text, count=1)
-    # Make internal links work on previews and any deployment base path.
-    text = text.replace('https://learn4life-ua.github.io/cashbrain/', prefix)
-    text = re.sub(r'^[ \t]+$', '', text, flags=re.M)
-    file.write_text(text, encoding='utf-8', newline='\n')
-print('Navigation synchronized')
 
+def replace_list(source, pattern, items):
+    matches = list(pattern.finditer(source))
+    if len(matches) != 1:
+        raise ValueError("missing or ambiguous navigation list")
+    start, end = matches[0].span("items")
+    old = source[start:end]
+    if re.sub(r">\s+<", "><", old.strip()) == "".join(items):
+        return source
+    # Keep the original compact or indented format, including CRLF.
+    leading = old[:len(old) - len(old.lstrip())]
+    trailing = old[len(old.rstrip()):] if old.strip() else ""
+    if "\n" in trailing:
+        trailing = ("\r\n" if "\r\n" in trailing else "\n") + trailing.rsplit("\n", 1)[1]
+    return source[:start] + leading + leading.join(items) + trailing + source[end:]
+
+
+def synchronize(path, source):
+    crumbs = rules["breadcrumb_items"](path, source)
+    updated = replace_list(source, MENU, rules["menu_items"](path))
+    if crumbs:
+        updated = replace_list(updated, TRAIL, crumbs)
+    issues = list(rules["check_layout"](path, updated, rules["Page"](updated)))
+    if issues:
+        raise ValueError(", ".join(issues))
+    return updated
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="apply changes in the isolated copy")
+    args = parser.parse_args()
+    changes = {}
+    skipped = 0
+    for file in sorted(ROOT.rglob("*.html")):
+        path = file.relative_to(ROOT)
+        if path in rules["AUTONOMOUS"]:
+            skipped += 1
+            continue
+        source = file.read_bytes().decode("utf-8")
+        try:
+            updated = synchronize(path, source)
+        except ValueError as exc:
+            raise SystemExit(f"{path}: {exc}") from exc
+        if source != updated:
+            changes[file] = updated
+    # Preflight all pages before the first write.
+    for file, updated in changes.items():
+        print(file.relative_to(ROOT))
+        if args.write:
+            file.write_bytes(updated.encode("utf-8"))
+    print(f"mode={'write' if args.write else 'preview'} changes={len(changes)} skipped={skipped}")
+
+
+if __name__ == "__main__":
+    main()
