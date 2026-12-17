@@ -2,20 +2,6 @@
 @font-face{font-family:CBManrope;src:url(Manrope_700Bold.ttf);font-weight:700;font-display:swap}
 @media print{.cb-bank{display:none!important}}
 @media screen{
-.cb-home .hero{position:relative;isolation:isolate;background:radial-gradient(ellipse 29% 58% at 79% 47%,#52ba7775,transparent),radial-gradient(ellipse at 95% 14%,#207454,transparent 47%),linear-gradient(124deg,#092e29,#0a4738 55%,#052822)}
-.cb-home .hero::before{content:"";position:absolute;inset:auto 0 0 auto;width:min(24%,355px);height:84px;pointer-events:none;z-index:-1;border:none;border-radius:0;opacity:.55;background:url(hero.svg) right bottom/100% 100% no-repeat;mask-image:linear-gradient(94deg,transparent,#000 62%)}
-.cb-home .hero::after{display:none}
-@media(min-width:1150px){.cb-home .hero .hero__character{translate:0 -38px}}
-@media(max-width:1149px){.cb-home .hero::before{height:45px;width:20%}}
-@media(max-width:800px){.cb-home .hero::before{width:32%;height:32px;background-size:200px 56px;background-position:right top;opacity:.72}}
-@media(max-width:760px){
- .cb-home .hero{background:radial-gradient(ellipse 65% 45% at 82% 87%,#43986488,transparent),linear-gradient(125deg,#082e29,#104d3b 65%,#082f2a)}
- .cb-home .hero .hero__inner{display:grid;grid-template-columns:minmax(0,1fr) 29%;column-gap:6px;padding-bottom:0!important;align-items:center}
- .cb-home .hero .hero__inner>*{grid-column:1/-1}
- .cb-home .hero .hero__inner .hero__facts{grid-column:1;display:flex;align-items:flex-start;flex-direction:column;gap:7px;margin:22px 0 24px;padding:0;width:100%;max-width:100%}
- .cb-home .hero .hero__fact{max-width:100%;white-space:normal;line-height:1.35;padding:6px 9px;font-size:11px}
- .cb-home .hero .hero__inner img.hero__character{position:static;grid-column:2;align-self:end;width:100%;max-height:180px;object-fit:contain;object-position:bottom;height:auto;transform:none;margin:0 0 12px}
-}
 .cb-bank-note .cashbrain-footer-credit{display:none}
 footer.cb-bank{display:block;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 65% 105%,#165541,transparent 58%),linear-gradient(115deg,#082e29,#104534);color:white;font:15px/1.4 CBManrope,Arial,sans-serif;text-align:left;padding:0;margin:18px 0 0}
 .cb-bank *{box-sizing:border-box}
