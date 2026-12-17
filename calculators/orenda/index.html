@@ -2,6 +2,7 @@
 <html lang="uk">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="description" content="Розрахунок доступності оренди, щомісячного навантаження та стартової суми для переїзду."><meta name="theme-color" content="#174A3D"><title>Чи можу я дозволити собі оренду - CASHBRAIN</title><link rel="stylesheet" href="../shared.css">  <link rel="stylesheet" href="../../assets/ui.css?v=20260911-logo-small">
 <link rel="icon" type="image/png" href="../../assets/cashbrain-logo.png">
+<link rel="stylesheet" href="../../assets/banknote/style.css">
 </head>
 <body class="cb-page cb-calculators cb-shell">
 <!-- cashbrain-navigation:start -->
@@ -44,11 +45,20 @@
 <div class="metric"><span>Частка житла в доході</span><strong id="housingPct">0%</strong></div>
 <div class="metric"><span>Стартова сума для переїзду</span><strong id="startCost">0 грн</strong></div>
 <div class="metric"><span>Оцінка</span><strong id="status">-</strong></div></div><div class="result-note" id="resultNote">Не використовуйте останні заощадження лише на оплату переїзду.</div><p class="source-note">Межі навантаження є орієнтовними, а не універсальною фінансовою нормою. Залиште резерв на непередбачені витрати.</p></aside></div></section></main>
-<footer class="footer"><div class="container footer__inner"><div><strong>CASHBRAIN</strong> · Фінансові калькулятори</div></div>
-<nav class="cashbrain-footer-navigation" aria-label="Навігація CASHBRAIN" style="width:min(1120px,calc(100% - 40px));margin:18px auto 0;padding:12px 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;font-size:13px;line-height:1.5;text-align:center"><a href="../../" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Головний хаб</a><a href="../" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Усі калькулятори</a><a href="https://cashbrain.agrokoledg.poltava.ua/" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Сайт проєкту CASHBRAIN ↗</a></nav>
-<div class="cashbrain-footer-credit" style="width:min(1120px,calc(100% - 40px));margin:18px auto 0;padding:14px 0 0;border-top:1px solid rgba(99,115,109,.32);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;font-size:12px;line-height:1.55;color:inherit;opacity:.82">
-  <span>Освітній проєкт із фінансової грамотності ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span>
-  
-</div>
+<footer class="cb-bank">
+  <div class="bn-inner">
+    <div class="bn-band">
+      <div class="bn-brand"><b>CASH<span>BRAIN</span></b><div>Фінансові калькулятори</div></div>
+      <nav aria-label="Навігація CASHBRAIN">
+        <a href="https://learn4life-ua.github.io/cashbrain/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11H3z M9 21v-8h6v8"/></svg>До хабу</a>
+        <a href="../">Усі калькулятори</a>
+        <a class="bn-site" href="https://cashbrain.agrokoledg.poltava.ua/" target="_blank" rel="noopener noreferrer">Сайт проєкту <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </div>
+    <div class="bn-credit">
+      <span>Освітній проєкт із фінансової грамотності ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span>
+      <a class="bn-up" href="#" aria-label="На початок сторінки"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a>
+    </div>
+  </div>
 </footer>
 <script src="../shared.js"></script><script>(function(){"use strict";function calc(){var income=CB.n("income"),rent=CB.n("rent"),utilities=CB.n("utilities"),food=CB.n("food"),transport=CB.n("transport"),debts=CB.n("debts"),other=CB.n("other"),deposit=CB.n("depositMonths"),agent=CB.n("agentPct"),moving=CB.n("moving");var housing=rent+utilities;var total=housing+food+transport+debts+other;var left=income-total;var share=income?housing/income*100:0;var start=rent+rent*deposit+rent*agent/100+moving;var status="Високе навантаження";if(left>=0&&share<=35)status="Помірне навантаження";else if(left>=0&&share<=50)status="Потребує обережності";CB.text("left",CB.money(left));CB.text("monthlyTotal",CB.money(total));CB.text("housing",CB.money(housing));CB.text("housingPct",CB.pct(share));CB.text("startCost",CB.money(start));CB.text("status",status);var note=document.getElementById("resultNote");note.className="result-note"+(left<0||share>50?" result-note--warning":"");CB.text("resultNote",left<0?"Щомісячні витрати перевищують дохід на "+CB.money(Math.abs(left))+".":share>50?"Житло забирає понад половину доходу. Такий бюджет буде чутливим до непередбачених витрат.":"Після основних витрат залишається "+CB.money(left)+". Перевірте, чи вистачить цієї суми на резерв і особисті потреби.");}document.getElementById("resetBtn").addEventListener("click",function(){CB.reset("calcForm",calc)});CB.bind(calc);CB.presets();}());</script></body></html>

@@ -2,6 +2,7 @@
 <html lang="uk">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="description" content="Розрахунок річної та довгострокової вартості повторюваної фінансової звички."><meta name="theme-color" content="#174A3D"><title>Скільки коштує фінансова звичка - CASHBRAIN</title><link rel="stylesheet" href="../shared.css">  <link rel="stylesheet" href="../../assets/ui.css?v=20260911-logo-small">
 <link rel="icon" type="image/png" href="../../assets/cashbrain-logo.png">
+<link rel="stylesheet" href="../../assets/banknote/style.css">
 </head>
 <body class="cb-page cb-calculators cb-shell">
 <!-- cashbrain-navigation:start -->
@@ -42,11 +43,20 @@
 <div class="metric"><span>За 5 років</span><strong id="five">0 грн</strong></div>
 <div class="metric"><span>Економія за рік після скорочення</span><strong id="saveYear">0 грн</strong></div>
 <div class="metric"><span>Можливе накопичення за 5 років</span><strong id="future">0 грн</strong></div></div><div class="result-note" id="resultNote">Не обов’язково відмовлятися повністю. Часткове скорочення також дає результат.</div><p class="source-note">Сценарій накопичення є математичною ілюстрацією з постійною умовною дохідністю. Він не враховує податки, інфляцію, комісії та зміну ставок.</p></aside></div></section></main>
-<footer class="footer"><div class="container footer__inner"><div><strong>CASHBRAIN</strong> · Фінансові калькулятори</div></div>
-<nav class="cashbrain-footer-navigation" aria-label="Навігація CASHBRAIN" style="width:min(1120px,calc(100% - 40px));margin:18px auto 0;padding:12px 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;font-size:13px;line-height:1.5;text-align:center"><a href="../../" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Головний хаб</a><a href="../" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Усі калькулятори</a><a href="https://cashbrain.agrokoledg.poltava.ua/" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Сайт проєкту CASHBRAIN ↗</a></nav>
-<div class="cashbrain-footer-credit" style="width:min(1120px,calc(100% - 40px));margin:18px auto 0;padding:14px 0 0;border-top:1px solid rgba(99,115,109,.32);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;font-size:12px;line-height:1.55;color:inherit;opacity:.82">
-  <span>Освітній проєкт із фінансової грамотності ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span>
-  
-</div>
+<footer class="cb-bank">
+  <div class="bn-inner">
+    <div class="bn-band">
+      <div class="bn-brand"><b>CASH<span>BRAIN</span></b><div>Фінансові калькулятори</div></div>
+      <nav aria-label="Навігація CASHBRAIN">
+        <a href="https://learn4life-ua.github.io/cashbrain/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11H3z M9 21v-8h6v8"/></svg>До хабу</a>
+        <a href="../">Усі калькулятори</a>
+        <a class="bn-site" href="https://cashbrain.agrokoledg.poltava.ua/" target="_blank" rel="noopener noreferrer">Сайт проєкту <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </div>
+    <div class="bn-credit">
+      <span>Освітній проєкт із фінансової грамотності ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span>
+      <a class="bn-up" href="#" aria-label="На початок сторінки"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a>
+    </div>
+  </div>
 </footer>
 <script src="../shared.js"></script><script>(function(){"use strict";var names={coffee:"Кава або напій поза домом",delivery:"Доставка їжі",taxi:"Таксі замість транспорту",snacks:"Перекуси та енергетики",tobacco:"Тютюнові вироби",games:"Покупки в іграх і застосунках",impulse:"Імпульсивні покупки"};function calc(){var preset=CB.v("habitPreset"),custom=document.getElementById("customHabitField");custom.style.display=preset==="other"?"block":"none";var name=preset==="other"?(CB.v("habitCustom").trim()||"Інший варіант"):(names[preset]||"Обрана звичка"),cost=CB.n("cost"),freq=CB.v("frequency"),count=CB.n("count"),months=CB.clamp(CB.n("activeMonths")||1,1,12),cut=CB.clamp(CB.n("cut"),0,100),annualRate=CB.n("saveRate")/100;var occurrences=freq==="day"?count*(365/12)*months:freq==="week"?count*(52/12)*months:count*months;var year=cost*occurrences;var saveYear=year*cut/100;var payment=saveYear/12;var r=annualRate/12,n=60;var future=r?payment*(Math.pow(1+r,n)-1)/r:payment*n;CB.text("year",CB.money(year));CB.text("month",CB.money(year/12));CB.text("three",CB.money(year*3));CB.text("five",CB.money(year*5));CB.text("saveYear",CB.money(saveYear));CB.text("future",CB.money(future));CB.text("resultNote","Річна вартість для «"+name+"» становить приблизно "+CB.money(year)+". Скорочення на "+CB.num(cut,0)+"% може зберегти "+CB.money(saveYear)+".");}document.getElementById("resetBtn").addEventListener("click",function(){CB.reset("calcForm",calc)});CB.bind(calc);}());</script></body></html>
